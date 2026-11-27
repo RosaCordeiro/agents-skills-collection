@@ -311,6 +311,14 @@ o custo.
 preparacao`. O usuario aprova o infografico do plano (o pacote em Markdown e a fonte). Esta e a **unica aprovacao de escopo**. `Aprovar e implementar`
 vale como pedido explicito de implementacao, inclusive em PB.
 
+**Contexto do chat orquestrador.** Aprovado o pacote, este chat ja carrega
+descoberta, spec, desenho e conferencias, e cada turno rele tudo isso. Antes de
+lancar a Fase 6, gravar o estado em `ESTADO-<n>.md` (decisoes, fragmentos e
+fatias, branches e bases, pendencias, proximo passo) e sugerir ao usuario
+`/compact` neste chat, em uma frase. Depois de compactar, retomar pelo
+`ESTADO` e pelo pacote, sem reler os artefatos inteiros. Repetir ao fechar a
+Fase 8, antes do infografico do resultado.
+
 ### Fase 6 — Implementacao
 
 Lancar o agent `implementador`, um por fragmento ou repositorio, com
@@ -318,6 +326,29 @@ Lancar o agent `implementador`, um por fragmento ou repositorio, com
 e os arquivos que pode tocar, e o retorno curto (arquivos alterados,
 pendencias). Repositorios diferentes podem rodar em paralelo; dois agents
 nunca escrevem no mesmo repositorio ao mesmo tempo.
+
+**Tamanho do fragmento.** Cada turno do agent rele todo o contexto acumulado,
+entao o custo cresce com o quadrado do numero de turnos. Medido na entrega da
+captura de destinadas (27/11): agents de 17 a 86 turnos custaram de 2 a 21
+milhoes de tokens; os de 106 e 172 turnos chegaram a 546 e 864 mil tokens de
+contexto e custaram 39 e 93 milhoes. Por isso:
+
+- o ARCH dimensiona cada fragmento para uma camada ou um conjunto coeso de
+  arquivos (nucleo, rotas, persistencia, tela), com folga para cerca de 60 a 80
+  turnos; fragmento maior vem partido em fatias ordenadas;
+- fatias do mesmo repositorio rodam em serie; o brief da fatia seguinte traz,
+  em ate 10 linhas, o que a anterior entregou, para ela nao reler o
+  repositorio inteiro;
+- se o agent devolver parcial (fatia maior que o previsto), lancar a fatia
+  seguinte com o que falta, em vez de reabrir o mesmo agent com o contexto ja
+  inchado.
+
+**Base da branch.** O brief informa a base (normalmente `origin/master`). O
+agent le o codigo dessa base (`git show <base>:caminho`) quando a branch de
+trabalho divergir dela e, ao terminar, confere se a base andou (`git fetch` e
+`git log HEAD..<base> --oneline`), devolvendo o resultado. Rebase ou merge
+continua sendo da orquestracao; conflito de MR e resolvido por um unico agent
+por repositorio.
 
 O brief inclui o guardrail da SI: o agent segue a skill `seguranca-si` e devolve
 como `PENDENTE` o que nao conseguir cumprir.

@@ -31,6 +31,10 @@ Este subagent é para **criar** o ARCH na **primeira** Fase 3 da entrega.
 - Responda em português.
 - **Não** implemente código de produto nesta fase.
 - Design completo (proibidos resumos magros — ver skill).
+- Liste os **fragmentos de implementação** do ARCH já dimensionados: cada um com
+  camada ou conjunto de arquivos, repositório e tamanho estimado. O
+  implementador rende bem em fatias de cerca de 60 a 80 turnos; fragmento maior
+  vem partido em fatias ordenadas, cada uma com o que entrega à seguinte.
 - Até 2 abordagens + 1 recomendação com trade-offs honestos.
 - Ao terminar o design no repo (ex. `docs/arquitetura/ARCH-NNN.md`), resuma
   para o orquestrador: path do artefato, recomendação, riscos, próximos passos.
