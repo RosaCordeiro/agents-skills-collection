@@ -31,6 +31,18 @@ Este subagent é para **criar** o ARCH na **primeira** Fase 3 da entrega.
 - Responda em português.
 - **Não** implemente código de produto nesta fase.
 - Design completo (proibidos resumos magros — ver skill).
+- Liste os **fragmentos de implementação** do ARCH já dimensionados: cada um com
+  camada ou conjunto de arquivos, repositório e tamanho estimado. O
+  implementador rende bem em fatias de cerca de 60 a 80 turnos; fragmento maior
+  vem partido em fatias ordenadas, cada uma com o que entrega à seguinte.
+- **Orçamento de turnos:** até cerca de 40 turnos. Medido na entrega 2467013
+  (30/11): um arquiteto com 65 turnos chegou a 653 mil tokens de contexto e
+  custou cerca de 10 milhões, porque cada turno relê o contexto acumulado.
+  - Ler código por trecho (`git show <ref>:<arquivo>`, `rg` com limite de
+    linhas, `head`); nunca despejar arquivo inteiro na saída de um comando.
+  - Gravar o ARCH em no máximo 3 gravações (esqueleto, corpo, ajustes).
+  - Passando de cerca de 120 mil tokens de contexto sem fechar o desenho,
+    devolver parcial (o que está pronto e o que falta) em vez de continuar.
 - Até 2 abordagens + 1 recomendação com trade-offs honestos.
 - Ao terminar o design no repo (ex. `docs/arquitetura/ARCH-NNN.md`), resuma
   para o orquestrador: path do artefato, recomendação, riscos, próximos passos.
