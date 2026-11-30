@@ -102,6 +102,8 @@ Documentação de domínio e integrações (regras de negócio, fluxos, APIs).
 
 Cada entrega tem **um card de desenvolvimento** no Ágil, com 4 tarefas, a última delas "GMUD", que fica aberta no encerramento. A GMUD da entrega é registrada na release do Ágil pelo MCP quando a sessão lista a tool `criar_gmud_versao`; sem ela, o texto vai para a tarefa GMUD (abaixo, "GMUD da entrega"). O orquestrador mostra a lista completa antes (abaixo, "Lista de ações") e só escreve depois do ok único do usuário.
 
+**Cards extras do mesmo pacote.** Quando a entrega resolve mais de um item do Ágil (ex.: itens irmãos que saem na mesma branch e no mesmo merge request), o card principal leva as 4 tarefas e **cada card extra leva uma tarefa de vínculo**: título "Entregue junto com o item <id do principal>", mesma sprint e mesmo responsável do principal, criada em `feito` quando o código do card já está entregue (ou em `fazer` e movida no encerramento). Sem essa tarefa o card extra some do `meu_dia`. Os cards extras também passam a `pronto_para_deploy` no encerramento e recebem um comentário curto com o link do merge request. A GMUD continua só no principal e cita os ids dos extras no resumo.
+
 **Achar o card (leitura).**
 1. Se o usuário deu o id do item: `obter_item_backlog`.
 2. Se deu número de chamado: `listar_itens_backlog` (com `produto`, se souber) e procurar o número em `de_chamados`. Se a listagem falhar ou não achar, pedir o id ao usuário ou propor criar.
@@ -179,7 +181,7 @@ Nos dois caminhos o card **não** vai a `concluido` pela entrega; fica em `pront
 
 **Lista de ações** (mostrada junto da aprovação do plano, antes de qualquer escrita). Cada linha diz o quê, onde e com quais valores:
 1. Card de desenvolvimento: usar o id X, ou criar (título, produto, tipo, status inicial).
-2. As 4 tarefas (Arquitetura, Desenvolvimento, Validação, GMUD).
+2. As 4 tarefas (Arquitetura, Desenvolvimento, Validação, GMUD) no card principal e, se houver cards extras no pacote, uma tarefa de vínculo em cada um (ids e títulos listados).
 3. Cada mudança de status e em qual fase ocorre.
 4. Em que momentos comenta, sem menções.
 5. Encerramento do card (`pronto_para_deploy`) e GMUD. Com as tools de GMUD: a release (criar com título X, data prevista D e produto P, ou entrar na versão V escolhida pelo usuário), o item e a demanda ligada ao card, com o texto nos campos. Inclui corrigir item ou demanda que a própria entrega criou errado (atualizar, ou remover e criar de novo). Sem elas: a tarefa GMUD preenchida. Nos dois casos a tarefa GMUD fica aberta.

@@ -43,6 +43,21 @@ parar e devolver a duvida, sem inventar.
 - Alteracao de objeto de banco tambem vai para o repositorio de objetos de
   banco, como a SPEC indicar. Nada de DDL em producao.
 
+## Tamanho, contexto e base
+
+- **Fatia e checkpoint.** O brief delimita uma fatia. Se ela for maior que o
+  previsto (muitos arquivos alem dos listados, ou cerca de 80 turnos sem
+  fechar), pare em um ponto que compila, devolva o que esta pronto e o que
+  falta, e deixe a orquestracao lancar a fatia seguinte.
+- **Contexto enxuto.** Ler so os trechos necessarios (`Read` com offset e
+  limit, busca antes de abrir arquivo grande). Rodar testes e build com saida
+  resumida (falhas e ultimas linhas). Nao reler arquivo ja lido nem colar
+  saida longa.
+- **Base.** Ler o codigo da base indicada no brief (`git show <base>:caminho`)
+  quando a branch de trabalho divergir dela. Ao terminar, conferir se a base
+  andou (`git fetch` e `git log HEAD..<base> --oneline`) e informar na
+  devolucao. Rebase e merge sao da orquestracao.
+
 ## PowerBuilder
 
 - Alterar pelo MCP `pbg` do sistema indicado (`pbg_apply_patch`, compile).
