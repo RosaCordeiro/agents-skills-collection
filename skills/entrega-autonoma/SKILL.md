@@ -437,6 +437,12 @@ fim da conferencia):
    `backstage-catalog-info` (`backstage-recursos` pula sozinha fora da rede).
 2. **Gate da SI antes do Agil** (skill `seguranca-si`, "Gate antes do deploy"): reler `SEGURANCA-SI.md` contra o codigo final. Com `PENDENTE` de pre-deploy sem aceite registrado da SI, **nao** mover o card para `pronto_para_deploy` nem registrar a GMUD como pronta: mostrar a lista ao usuario e parar. Itens de go-live (SI-6.3, SI-7.1, SI-8.x) nao bloqueiam isso: entram como lista pos-deploy na tarefa GMUD e no infografico de encerramento, e bloqueiam a divulgacao. Entrega nova ou que muda exposicao, autenticacao ou dados pessoais: propor o chamado de reteste para a SI (SI-8), aberto so com confirmacao.
    Agil (se aprovado na Fase 1): card de desenvolvimento para `pronto_para_deploy`, tarefa Validacao em `feito` e GMUD registrada (skill `agil`, secao 9, "GMUD da entrega"). Conferir de novo se a sessao lista `criar_gmud_versao`. Com ela: versao (nova, com a data prevista informada pelo usuario, ou a existente escolhida, sem alterar os textos dela), item e demanda ligada ao card, conferidos com `obter_gmud_versao`, sem mover status. Sem ela, sem data prevista ou com recusa do servidor: tarefa GMUD preenchida. A tarefa GMUD fica em `fazer` nos dois casos. Anotar os ids (card, tarefa, versao, item, demanda) no `ESTADO` e no infografico de encerramento.
+   **Validacao dos registros no encerramento** (leitura, antes do checklist; o que faltar e corrigido so se constar da lista aprovada na Fase 1, senao propor ao usuario):
+   - Cada card do pacote (principal e extras): `obter_item_backlog` e `listar_tarefas_item`. Status do card em `pronto_para_deploy`; **nenhum card sem tarefa** (extras com a tarefa de vinculo, skill `agil`, secao 9); tarefas Arquitetura, Desenvolvimento e Validacao em `feito` e GMUD em `fazer`; `de_chamados` com o numero do chamado.
+   - Conferir tambem o `meu_dia`: todo card do pacote com tarefa na sprint aparece la.
+   - Texto da tarefa GMUD atualizado com o estado real do codigo (branch, commit, merge requests e a ordem deles; sem frase velha como "ainda nao publicada").
+   - Chamado no SoftDesk: `dossie_chamado` mostra a atividade de encerramento citando o id do card e a release ou a tarefa GMUD; o numero do card esta no chamado e o numero do chamado no card.
+   - Se mudou push, merge request ou commit depois da Fase 10, reler os textos acima antes de encerrar. Divergencia: dizer ao usuario e corrigir; nao encerrar com ela.
 3. Checklist de pronto (abaixo) e **infografico de encerramento**
    (`INFOGRAFICO-<n>-encerramento.html`, mesmo formato da Fase 3): resumo do que
    foi entregue, onde estao os arquivos, decisoes tomadas, o que ficou de fora
@@ -493,7 +499,7 @@ no plano, com o motivo.
 - [ ] Infografico do resultado validado pelo usuario em contexto novo
 - [ ] Infografico de encerramento entregue
 - [ ] Documentacao
-- [ ] Revisao dos registros (card do Agil e chamado) e vinculo entre os dois conferidos
+- [ ] Revisao dos registros (card do Agil e chamado) e vinculo entre os dois conferidos; todos os cards do pacote com tarefas, status e texto da GMUD conferidos por leitura no encerramento
 - [ ] Backstage (ou pulo registrado por falta de rede)
 - [ ] Card do Agil em `pronto_para_deploy`, GMUD registrada (release pelo MCP ou tarefa GMUD descrita) e tarefa GMUD aberta (se aprovado na Fase 1)
 - [ ] Atividades lancadas no chamado do SoftDesk (se aprovado na Fase 1)
