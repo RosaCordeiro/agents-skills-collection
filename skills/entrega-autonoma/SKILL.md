@@ -161,6 +161,15 @@ evidencia com objeto/linha ou query/resultado, confianca, lacunas) e
 **somente leitura**. Homologacao por padrao; producao so se o usuario pedir.
 Maximo de quatro agents por rodada.
 
+**Limite de turnos no brief.** Todo brief de subagent traz um limite de
+turnos (leitura simples: ate ~20; conferencia: ate ~25; desenho: ate ~40) e o
+agent devolve parcial ao chegar nele. Leituras sempre filtradas (`head`,
+`rg -m`, `git show <ref>:<arquivo>`), nunca a saida completa. Medido na
+entrega 2467013 (30/11): arquiteto com 65 turnos (653 mil de contexto, ~10
+milhoes) e conferente de leitura com 57 turnos, quase todos em Bash (~3,8
+milhoes). Ao fechar cada fase, anotar no `ESTADO` os turnos e o contexto de
+cada agent, para calibrar os limites.
+
 **Conferencia interna** apos cada etapa (em escopo pequeno, com um
 fragmento, um arquivo e sem banco, vale uma unica conferencia das tres
 etapas, registrando o desvio no `ESTADO`), por um subagent barato
@@ -170,6 +179,10 @@ banco e impacto tratados, fronteiras respeitadas, documento autocontido.
 Resultado `OK` ou `FALHA` (o que falta), gravado no `ESTADO`. `FALHA` volta
 para a etapa, ate duas vezes; persistindo, levar a lacuna ao pacote como
 risco ou pergunta aberta.
+
+A conferencia le so o artefato da etapa e os pontos da lista acima, com teto
+de ~25 turnos e saida de comando sempre filtrada. Depois de uma `FALHA`, a
+reconferencia verifica **apenas os pontos corrigidos**, sem reler tudo.
 
 Relatorio de agent nao e prova: conferir por leitura direta o que sustenta
 cada afirmacao do pacote.
@@ -205,6 +218,11 @@ e **nao acrescenta nem omite** decisao.
   agent (`general-purpose`, `sonnet`) com o pacote como unica fonte; o
   orquestrador abre no navegador do app, confere que bate com o pacote e
   envia ao usuario (`SendUserFile`).
+- Custo: o agent que gera **nao abre navegador**; a conferencia visual e feita
+  uma unica vez, pelo orquestrador. Teto de ~20 turnos. Da v2 em diante, o
+  agent edita so as secoes que o pacote mudou, sem regerar a pagina (na
+  entrega 2467013 a v1 e a v2 foram geradas do zero, com navegador, e
+  somaram ~1,9 milhao de tokens).
 - Narrativa e linguagem visual: `infografico.md`, na pasta desta skill
   (secoes pertinentes, o que evitar, regras de verdade, marcas de "existe",
   "sera feito", "possibilidade futura" e "fora de proposito"). O brief do
@@ -305,6 +323,11 @@ Ao terminar, ler as lacunas e problemas apontados. Se houver:
 Depois de duas rodadas de refacao sem aprovacao, perguntar se continua, dado
 o custo.
 
+Uma rodada do leitor de contexto zerado e o padrao. A segunda so acontece se
+a primeira achou lacuna que muda o pacote; detalhe de redacao entra na versao
+seguinte sem nova rodada. Quando o dono passa a validar de verdade (teste
+real), parar as rodadas.
+
 ### Fase 5 — Aprovacao do pacote
 
 `AskUserQuestion`: `Aprovar e implementar` | `Ajustar` | `Voltar para
@@ -315,7 +338,10 @@ vale como pedido explicito de implementacao, inclusive em PB.
 descoberta, spec, desenho e conferencias, e cada turno rele tudo isso. Antes de
 lancar a Fase 6, gravar o estado em `ESTADO-<n>.md` (decisoes, fragmentos e
 fatias, branches e bases, pendencias, proximo passo) e sugerir ao usuario
-`/compact` neste chat, em uma frase. Depois de compactar, retomar pelo
+`/compact` neste chat, em uma frase. Medir o contexto deste chat com
+`get_usage` (self) ao fechar a Fase 2 e a cada nova versao do pacote; acima de
+~200 mil tokens, gravar o `ESTADO` e compactar antes de lancar o proximo
+agent (na entrega 2467013 o chat chegou a 531 mil). Depois de compactar, retomar pelo
 `ESTADO` e pelo pacote, sem reler os artefatos inteiros. Repetir ao fechar a
 Fase 8, antes do infografico do resultado.
 
