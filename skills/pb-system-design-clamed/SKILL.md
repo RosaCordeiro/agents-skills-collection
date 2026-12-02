@@ -1,6 +1,6 @@
 ---
 name: pb-system-design-clamed
-description: 'Desenha o system design de um sistema PowerBuilder + Sybase, de uma tela ou de um chamado em tres visoes visuais (arquitetura completa, camadas isometricas clicaveis e fluxo horizontal com objetos 3D), como pagina no padrao CLAMED. Use quando o usuario pedir desenhar a arquitetura de um sistema PB, visao em camadas de uma tela, desenho de escopo de chamado, ou como window, DataWindow, procedure e tabela se relacionam. Nao usar para especificar chamado (skill especificacao).'
+description: 'Desenha o system design de um sistema PowerBuilder + Sybase, de uma tela ou de um chamado em tres visoes visuais (arquitetura completa, camadas isometricas clicaveis e fluxo horizontal com objetos 3D), como pagina no padrao CLAMED. Use quando o usuario pedir desenhar a arquitetura de um sistema PB, visao em camadas de uma tela, desenho de escopo de chamado, ou como window, DataWindow, procedure e tabela se relacionam. Tambem monta a visao tecnica de processo (desenho e passo a passo correlacionados) e o glossario. Nao usar para especificar chamado (skill especificacao).'
 ---
 
 # System design em três visões — CLAMED
@@ -8,6 +8,8 @@ description: 'Desenha o system design de um sistema PowerBuilder + Sybase, de um
 Produz **uma página publicada como artefato**, na casca do padrão CLAMED, com três desenhos feitos à mão em SVG e uma aba de decisões. Serve para entender escopo antes de desenvolver, em qualquer escala: um sistema inteiro, uma aplicação ou a arquitetura interna de um caso de uso.
 
 Use quando pedirem: system design, desenho de arquitetura, visão em camadas, "como isso se relaciona", "desenha o escopo", "quero ver as camadas desse caso de uso", ou um desenho técnico e outro didático do mesmo sistema.
+
+Além das três visões, a skill monta a **visão técnica de processo** (seção 7) quando o assunto é um fluxo de código, e todo desenho leva **glossário** (seção 8).
 
 A casca (logo, capa, abas, tema claro e escuro, rodapé) vem da skill `padrao-artefatos-clamed`: carregue-a e cole `base.css` e `logos_datauri.css`. Três exceções valem aqui, porque foram pedidas pelo dono do padrão: ícones e linhas curvas são permitidos nos diagramas, a transição curta no destaque de camada é permitida, e o modo "Apresentar" só entra quando o conjunto estiver fechado.
 
@@ -132,25 +134,111 @@ Em caso de uso, as dependências apontam para o domínio; diga isso na nota "Com
 
 Nas pilhas de um sistema PB, as camadas costumam ser: window e menu (tela) · DataWindow · objetos e funcoes da PBL · conexao com o banco · procedures e triggers · tabelas do Sybase. Use azul para o que ja existe no legado e roxo para o que o chamado vai criar ou alterar. Na visao completa, mostre os sistemas PB que gravam na mesma tabela como ponto de risco.
 
-## 7. Abas da página
+## 7. Visão 4 — Visão técnica de processo
+
+Para quando o desenho precisa mostrar **um fluxo de código**: quem chama o quê, em que ordem, de qual objeto cada função é e em qual biblioteca esse objeto está. São **dois quadros correlacionados, lado a lado**: o **desenho** (quem) e o **passo a passo** (quando). Não substitui as visões 1, 2 e 3: entra como aba a mais ("Processo") quando o pedido é sobre um fluxo de código.
+
+Padrão aprovado: `exemplo-visao-processo.html`, nesta pasta. **Leia o HTML, o CSS e o script dele antes de montar** e reproduza o padrão. O exemplo é de um chamado real; troque o conteúdo, mantenha a estrutura.
+
+### 7.1 Quadro da esquerda — Desenho
+
+- **Objeto** é um contêiner (zona) com ícone de cubo, o nome e a biblioteca embaixo (ex.: "objeto · ge473.pbl"). As funções ficam **dentro** do objeto a que pertencem.
+- **Função global** (sem objeto) fica num contêiner da **biblioteca**, com ícone de camadas: "biblioteca de funções globais".
+- **Função** é um cartão com ícone `{ }`, o nome, **uma linha de descrição (até 8 palavras)** e uma linha em mono: `← chamada por X`. O chamador é o real, com a linha do código quando houver; chamador de fora do desenho é nomeado de verdade.
+- **Tabela** é um cartão com ícone de grade. **Aplicação ou tela** que dispara o fluxo tem ícone de janela.
+- **Cores:** azul = já existia; roxo = novo; moldura roxa tracejada com a etiqueta ALTERADA = existente alterado. Legenda com os ícones e as cores.
+- **Setas curvas** com o verbo em mono (CHAMA, GRAVA, LÊ, ALIMENTA). **Selos laranja** para frequência ("1× POR NOTA", "POR LINHA").
+- Cada cartão leva **etiquetas escuras com o número do passo** (ou dos passos) em que age, ex.: "2 · 9 · 11 a 13".
+
+### 7.2 Quadro da direita — Passo a passo
+
+Lista numerada das chamadas, **na ordem em que acontecem, lida do código-fonte**.
+
+- Cada passo: `objeto.função(...)` em mono, uma frase do que faz e a etiqueta **existe**, **novo** ou **alterada**.
+- **O recuo mostra a profundidade da chamada.** Retorno que muda o rumo do fluxo vira passo próprio, no nível do chamador.
+- Repetição entra num bloco com borda à esquerda e título "Para cada ...".
+- **O primeiro passo nomeia quem dispara o fluxo** (aplicação, tela ou objeto), conferido no código.
+- Tabelas lidas ou gravadas aparecem na descrição do passo que as usa.
+
+### 7.3 Correlação entre os quadros (obrigatória)
+
+- Passar o mouse ou dar Tab num passo **destaca as caixas dele no desenho e apaga o resto**. Clicar fixa; clicar de novo solta. Clicar numa caixa destaca o primeiro passo dela. Enter e espaço funcionam nos passos.
+- Cada caixa do desenho referencia seus passos por `data-steps="2 9 11"`; cada passo leva `data-step="2"`. O script só liga os dois, não conhece o conteúdo:
+
+```javascript
+var stage=document.getElementById('stage');
+var groups=[].slice.call(document.querySelectorAll('.nd'));      // caixas: data-steps
+var rows=[].slice.call(document.querySelectorAll('.step'));      // passos: data-step, tabindex=0
+var lock=null;
+function show(s){
+  stage.classList.toggle('has-hl',!!s);                          // .has-hl .nd:not(.hl){opacity:.3}
+  groups.forEach(function(g){g.classList.toggle('hl',!!s&&g.getAttribute('data-steps').split(' ').indexOf(String(s))>=0);});
+  rows.forEach(function(r){r.classList.toggle('on',!!s&&r.getAttribute('data-step')===String(s));});
+}
+rows.forEach(function(r){
+  var s=r.getAttribute('data-step');
+  function toggle(){lock=(lock===s)?null:s;show(lock);}
+  r.addEventListener('mouseenter',function(){if(!lock)show(s);});
+  r.addEventListener('mouseleave',function(){if(!lock)show(null);});
+  r.addEventListener('focus',function(){if(!lock)show(s);});
+  r.addEventListener('blur',function(){if(!lock)show(null);});
+  r.addEventListener('click',toggle);
+  r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+});
+groups.forEach(function(g){g.addEventListener('click',function(){
+  var s=g.getAttribute('data-steps').split(' ')[0];lock=(lock===s)?null:s;show(lock);});});
+```
+
+### 7.4 Layout
+
+- **Lado a lado a partir de 1280px:** desenho à esquerda (`1.45fr`), passo a passo à direita (`1fr`, mínimo 400px), com o painel da direita **fixo (sticky)** e rolagem própria. **Abaixo de 1280px os quadros empilham.** Glossário e "Como ler" ficam abaixo, na largura toda.
+- Tema claro e escuro com os tokens do padrão CLAMED. SVG com `viewBox`, dentro de contêiner com `overflow-x:auto` e `min-width`, para rolar em tela estreita.
+
+### 7.5 Regras de conteúdo
+
+- **Chamador, objeto dono, biblioteca e ordem saem de leitura do código** (grep e leitura do fonte), nunca de memória. O que não foi conferido aparece como **"a confirmar"**.
+- **Parâmetros sob demanda.** Por padrão não mostre. **Pergunte antes se o usuário quer parâmetros.** Se quiser, acrescente a assinatura em mono abaixo do passo, ex.: `of_estado_liberacao(as_tipo_nf: string) → string`, marcando o que é passado por referência.
+- O que existe mas fica fora do fluxo desenhado vai numa nota **"Fora do desenho"**, dentro de "Como ler".
+- Antes de afirmar quem chama quem, releia o fonte: chamador deduzido pelo nome já errou antes.
+
+### 7.6 Em PowerBuilder
+
+- **Objeto** é NVO, window, menu ou função global (fontes `.sru`, `.srw`, `.srm`, `.srf`) dentro de uma **PBL**. A aplicação que dispara o fluxo é o `.sra` ou a window.
+- **Confira no fonte, com o MCP PBG:** `pbg_search` para achar a chamada, `pbg_read_object` para ler o objeto e a linha, `pbg_where_used` para o chamador. Dono e biblioteca vêm de `pbg_list_objects` ou do caminho do fonte.
+- No legado, `of_` costuma ser função de objeto e `gf_` costuma ser função global. É convenção observada: confirme no fonte antes de afirmar.
+- Tabelas e colunas do desenho e do glossário: confira no Sybase de homologação (MCP `user-sybase-hmg`) ou no `sybase-objects`.
+
+## 8. Glossário
+
+Todo system design leva um glossário, **obrigatório na visão técnica de processo**. É uma tabela com três colunas: **termo ou valor | significado | onde aparece** (número do passo ou nome da caixa).
+
+- **Todo código curto que aparece no desenho ou nos passos precisa estar no glossário:** valores de parâmetro e de estado (ex.: N, I, G), flags (ex.: `stattx = X`), siglas de tipo de documento ou de nota (A1, YB, ZV...), tipos de imposto (CBS1, IB1S...), variáveis booleanas do fluxo, siglas de tabela, sistema e interface, biblioteca (PBL).
+- **Sem termo órfão:** o glossário não lista o que o desenho não usa.
+- **Cada item cita a fonte** (tabela e coluna, função ou spec). Valor sem definição vira **"a confirmar"**, nunca inventado.
+
+## 9. Abas da página
 
 1. **Visão técnica** (abre primeiro): frase de leitura, o desenho, legenda, legenda escrita do desenho e notas "Como ler", incluindo o que o desenho não mostra.
 2. **Camadas:** frase de leitura, botões "Destacar em todas", as pilhas, legenda, a visão horizontal e notas.
 3. **Decidido e em aberto:** duas tabelas (decisão e o que significa; ponto e situação) e uma nota com o limite do rascunho. Atualize a cada decisão nova.
+4. **Processo** (opcional, quando o pedido é um fluxo de código): a visão técnica de processo da seção 7, com desenho e passo a passo lado a lado.
+
+Toda página leva o **glossário** da seção 8, abaixo do último desenho.
 
 Capa com a tese em uma frase, versão do rascunho e data. Rodapé com origem, data e versão.
 
-## 8. Construção e teste
+## 10. Construção e teste
 
 1. Gere o HTML com um script Python que monta as strings de SVG (um módulo por visão) e junta com o CSS da casca. É o que permite ajustar uma coordenada e republicar em segundos.
 2. SVG com `viewBox`, largura 100%, dentro de um contêiner com `overflow-x:auto` e `min-width`, para rolar em tela estreita em vez de encolher o texto.
 3. Texto do SVG com classes da página (`.t1` 12,5–13px semibold, `.t2` 11px, `.t3` mono 9,5px). Nada de `<style>` dentro do SVG.
 4. Teste com Playwright antes de publicar: tema claro, tema escuro, 620px de largura, cada aba, e um clique em camada. Console sem erro. Olhe o screenshot: sobreposição de rótulo é o defeito mais comum.
-5. Teste de fumaça: um `</script>` por bloco e saldo zero de `div`, `section` e `span`.
+5. Teste de fumaça: um fechamento de script por bloco e saldo zero de `div`, `section` e `span`.
 6. Publique como artefato e republique sempre no mesmo, informando a versão anterior.
 7. Ao fechar uma visão, registre no projeto um índice com link, estilo aprovado, decisões e pontos em aberto.
+8. Visão técnica de processo: parta da estrutura de `exemplo-visao-processo.html`. Teste a correlação por mouse, Tab e clique, em tela larga (1280px ou mais) e estreita, claro e escuro.
 
-## 9. Checklist
+## 11. Checklist
 
 - [ ] Só o que o usuário definiu; tecnologias confirmadas; o resto marcado como a definir
 - [ ] Código de cores respeitado e legenda em cada aba
@@ -162,3 +250,8 @@ Capa com a tese em uma frase, versão do rascunho e data. Rodapé com origem, da
 - [ ] Aba "Decidido e em aberto" atualizada
 - [ ] Claro, escuro e 620px conferidos em screenshot
 - [ ] Lista do que foi assumido entregue ao usuário
+- [ ] Desenho e passo a passo lado a lado, correlacionados por número, com destaque funcionando por mouse, Tab e clique
+- [ ] Função dentro do objeto dono, biblioteca no contêiner, "chamada por" conferido no código
+- [ ] Parâmetros só quando o usuário pediu
+- [ ] Glossário completo e sem termo órfão
+- [ ] Capturas conferidas em tela larga e estreita, claro e escuro

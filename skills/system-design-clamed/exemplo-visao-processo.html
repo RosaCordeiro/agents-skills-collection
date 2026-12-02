@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chamado 2495616 — F2 ge473: visão técnica de processo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#F4F6FA; --pnl:#FFFFFF; --ink:#16202E; --dim:#5B6778; --line:#9AA5B5;
+  --vio:#6B4FD8; --blu:#2563C9; --grn:#1F8A5B; --org:#D9661F; --amb:#9A6A00; --red:#C93434;
+  --stage:color-mix(in srgb,var(--blu) 6%,var(--pnl));
+  --rule:color-mix(in srgb,var(--blu) 18%,var(--pnl));
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E141C; --pnl:#161E29; --ink:#E6ECF5; --dim:#9AA7B8; --line:#6F7C8F;
+    --vio:#A892FF; --blu:#6EA8FF; --grn:#4FD18E; --org:#FF9A4D; --amb:#F5B94A; --red:#FF7B7B;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E141C; --pnl:#161E29; --ink:#E6ECF5; --dim:#9AA7B8; --line:#6F7C8F;
+  --vio:#A892FF; --blu:#6EA8FF; --grn:#4FD18E; --org:#FF9A4D; --amb:#F5B94A; --red:#FF7B7B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1720px;margin:0 auto;padding:24px 16px 40px}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(400px,1fr);gap:16px;align-items:start}
+.layout .steps{margin:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:1280px){.layout{grid-template-columns:minmax(0,1fr)}.layout .steps{position:static;max-height:none;margin-top:16px}}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}
+h2{font-size:15px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 16px}
+.hint{color:var(--dim);font-size:13px;margin:0 0 10px}
+.stage{background:var(--stage);border:1px solid var(--rule);border-radius:16px;padding:12px;overflow-x:auto}
+.stage svg{display:block;min-width:760px;width:100%;height:auto}
+.cd{stroke-width:1.2}
+.cd.blu{fill:color-mix(in srgb,var(--blu) 12%,var(--pnl));stroke:var(--blu)}
+.cd.vio{fill:color-mix(in srgb,var(--vio) 12%,var(--pnl));stroke:var(--vio)}
+.cd.chg{stroke:var(--vio);stroke-width:2;stroke-dasharray:6 4}
+.zone{stroke-width:1.4}
+.zone.vio{fill:color-mix(in srgb,var(--vio) 6%,var(--pnl));stroke:var(--vio);stroke-dasharray:7 5}
+.zone.blu{fill:color-mix(in srgb,var(--blu) 5%,var(--pnl));stroke:var(--blu)}
+.tile.blu{fill:color-mix(in srgb,var(--blu) 22%,var(--pnl))}
+.tile.vio{fill:color-mix(in srgb,var(--vio) 22%,var(--pnl))}
+.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.blu{color:var(--blu)} .ic.vio{color:var(--vio)}
+.fl{fill:none;stroke:var(--line);stroke-width:1.6}
+.t1{font:600 13px Sora,system-ui,sans-serif;fill:var(--ink)}
+.t2{font:400 11.5px Sora,system-ui,sans-serif;fill:var(--dim)}
+.t3{font:500 10px "IBM Plex Mono",ui-monospace,monospace;fill:var(--dim);letter-spacing:.04em}
+.t4{font:500 10px "IBM Plex Mono",ui-monospace,monospace;fill:var(--dim)}
+.pill{fill:color-mix(in srgb,var(--org) 16%,var(--pnl));stroke:var(--org);stroke-width:1}
+.pilt{font:500 10px "IBM Plex Mono",ui-monospace,monospace;fill:var(--org)}
+.tag{fill:var(--vio)}
+.tagt{font:500 10px "IBM Plex Mono",ui-monospace,monospace;fill:var(--pnl)}
+.sn{fill:var(--ink)}
+.snt{font:500 10px "IBM Plex Mono",ui-monospace,monospace;fill:var(--pnl)}
+.nd{transition:opacity .15s;cursor:pointer}
+.stage.has-hl .nd:not(.hl){opacity:.3}
+.nd.hl rect.cd,.nd.hl rect.zone{stroke-width:3}
+.steps{margin:16px 0 0;background:var(--pnl);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:7px 8px;border-bottom:1px solid var(--rule);border-radius:8px;cursor:pointer;outline:none}
+.step:last-child{border-bottom:none}
+.step:hover,.step:focus-visible,.step.on{background:color-mix(in srgb,var(--vio) 10%,var(--pnl))}
+.step.on{box-shadow:inset 3px 0 0 var(--vio)}
+.num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--ink);color:var(--pnl);font:500 12px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.sc{flex:1;min-width:0}
+.sf{font:500 13px "IBM Plex Mono",ui-monospace,monospace;word-break:break-word}
+.sd{font-size:13px;color:var(--dim)}
+.bd{flex:0 0 auto;font:500 11px "IBM Plex Mono",monospace;padding:2px 9px;border-radius:10px;margin-top:3px;white-space:nowrap}
+.bd.novo{background:color-mix(in srgb,var(--vio) 16%,var(--pnl));color:var(--vio)}
+.bd.alt{background:color-mix(in srgb,var(--amb) 18%,var(--pnl));color:var(--amb)}
+.bd.ex{background:color-mix(in srgb,var(--blu) 14%,var(--pnl));color:var(--blu)}
+.loop{border-left:2px solid var(--vio);margin:4px 0 4px 36px;padding-left:10px}
+.lt{font:500 12px "IBM Plex Mono",monospace;color:var(--dim);padding:8px 0 2px 44px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;font-size:13px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend svg{width:26px;height:26px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:1.2px solid}
+.sw.blu{background:color-mix(in srgb,var(--blu) 12%,var(--pnl));border-color:var(--blu)}
+.sw.vio{background:color-mix(in srgb,var(--vio) 12%,var(--pnl));border-color:var(--vio)}
+.sw.chg{background:var(--pnl);border:2px dashed var(--vio)}
+.box{margin:20px 0 0;padding:16px;background:var(--pnl);border:1px solid var(--rule);border-radius:12px;font-size:14px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--dim);font-size:12px}
+td:first-child{font-family:"IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>F2 na ge473: visão técnica de processo</h1>
+  <p class="sub">Chamado 2495616 · 02/12/2026 · versão 0.3 · só a integração da interface 73; a uo_ge537 (F3) não aparece.</p>
+  <p class="hint">Os números nas caixas são os passos da lista abaixo. Passe o mouse (ou use Tab) num passo para destacar a caixa; clique para fixar. Clique numa caixa para destacar o primeiro passo dela.</p>
+
+  <div class="layout"><div class="colL">
+  <div class="stage" id="stage">
+  <svg viewBox="0 0 1000 830" role="img" aria-labelledby="ttl dsc">
+    <title id="ttl">Conexão entre objetos, funções e tabelas da F2 na ge473</title>
+    <desc id="dsc">O exportacao.sra e o uo_ge492_exportacao_sap chamam of_atualiza_nota_fiscal, do objeto uo_ge473_nota_fiscal_sap. Ela chama of_insere_impostos, que consulta o objeto novo uo_ge473_reforma_tributaria, usa a gf_retorna_pametro_sap da ge040 e grava na tabela j_1bnfstx. Os números das caixas correspondem aos passos da lista.</desc>
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <symbol id="i-fn" viewBox="0 0 24 24"><path d="M9 4C6.5 4 7.5 9 5 12c2.500 3 1.500 8 4 8M15 4c2.500 0 1.500 5 4 8-2.500 3-1.500 8-4 8"/></symbol>
+      <symbol id="i-obj" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500L12 12l8-4.500M12 12v9"/></symbol>
+      <symbol id="i-tab" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 14.500h18M9 10v9"/></symbol>
+      <symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.500h.01M10 6.500h.01"/></symbol>
+      <symbol id="i-lib" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    </defs>
+
+    <text class="t3" x="30" y="24">JÁ EXISTIA</text>
+    <text class="t3" x="470" y="24">OBJETO NOVO E O QUE ELE USA</text>
+
+    <rect class="zone blu" x="20" y="170" width="350" height="242" rx="18"/>
+    <rect class="tile blu" x="34" y="181" width="34" height="34" rx="9"/>
+    <use class="ic blu" href="#i-obj" x="41" y="188" width="20" height="20"/>
+    <text class="t1" x="78" y="197">uo_ge473_nota_fiscal_sap</text>
+    <text class="t2" x="78" y="214">objeto · ge473.pbl</text>
+
+    <rect class="zone blu" x="20" y="540" width="350" height="170" rx="18"/>
+    <rect class="tile blu" x="34" y="551" width="34" height="34" rx="9"/>
+    <use class="ic blu" href="#i-obj" x="41" y="558" width="20" height="20"/>
+    <text class="t1" x="78" y="567">uo_ge473_comum</text>
+    <text class="t2" x="78" y="584">objeto · ge473.pbl</text>
+
+    <rect class="zone blu" x="470" y="490" width="500" height="154" rx="18"/>
+    <rect class="tile blu" x="484" y="501" width="34" height="34" rx="9"/>
+    <use class="ic blu" href="#i-lib" x="491" y="508" width="20" height="20"/>
+    <text class="t1" x="528" y="517">ge040.pbl</text>
+    <text class="t2" x="528" y="534">biblioteca de funções globais</text>
+
+    <g class="nd" data-steps="4 13">
+      <rect class="zone vio" x="470" y="40" width="500" height="406" rx="18"/>
+      <rect class="tile vio" x="484" y="51" width="34" height="34" rx="9"/>
+      <use class="ic vio" href="#i-obj" x="491" y="58" width="20" height="20"/>
+      <text class="t1" x="528" y="67">uo_ge473_reforma_tributaria</text>
+      <text class="t2" x="528" y="84">objeto novo · ge473.pbl</text>
+      <rect class="tag" x="890" y="55" width="66" height="18" rx="9"/>
+      <text class="tagt" x="923" y="67" text-anchor="middle">NOVO</text>
+      <rect class="sn" x="826" y="55" width="52" height="18" rx="9"/>
+      <text class="snt" x="852" y="67" text-anchor="middle">4 · 13</text>
+    </g>
+
+    <g class="nd" data-steps="1">
+      <rect class="cd blu" x="30" y="40" width="330" height="80" rx="14"/>
+      <rect class="tile blu" x="41" y="57" width="34" height="34" rx="9"/>
+      <use class="ic blu" href="#i-app" x="48" y="64" width="20" height="20"/>
+      <text class="t1" x="86" y="66">Quem dispara a interface 73</text>
+      <text class="t2" x="86" y="84">exportacao.sra (mensagem /73P)</text>
+      <text class="t2" x="86" y="100">uo_ge492_exportacao_sap (_uf_nota_fiscal)</text>
+      <rect class="sn" x="40" y="32" width="26" height="16" rx="8"/>
+      <text class="snt" x="53" y="43" text-anchor="middle">1</text>
+    </g>
+
+    <g class="nd" data-steps="1 14">
+      <rect class="cd blu" x="36" y="236" width="318" height="72" rx="12"/>
+      <rect class="tile blu" x="46" y="255" width="34" height="34" rx="9"/>
+      <use class="ic blu" href="#i-fn" x="53" y="262" width="20" height="20"/>
+      <text class="t1" x="92" y="263">of_atualiza_nota_fiscal</text>
+      <text class="t2" x="92" y="281">trata a nota que chegou do SAP</text>
+      <text class="t4" x="92" y="298">← exportacao.sra, uo_ge492_exportacao_sap</text>
+      <rect class="sn" x="46" y="228" width="50" height="16" rx="8"/>
+      <text class="snt" x="71" y="239" text-anchor="middle">1 · 14</text>
+    </g>
+
+    <g class="nd" data-steps="2 9 11 12 13">
+      <rect class="cd blu chg" x="36" y="324" width="318" height="72" rx="12"/>
+      <rect class="tile blu" x="46" y="343" width="34" height="34" rx="9"/>
+      <use class="ic blu" href="#i-fn" x="53" y="350" width="20" height="20"/>
+      <text class="t1" x="92" y="351">of_insere_impostos</text>
+      <text class="t2" x="92" y="369">laço por imposto de cada item</text>
+      <text class="t4" x="92" y="386">← of_atualiza_nota_fiscal (linha 499)</text>
+      <rect class="tag" x="266" y="316" width="76" height="18" rx="9"/>
+      <text class="tagt" x="304" y="328" text-anchor="middle">ALTERADA</text>
+      <rect class="sn" x="46" y="316" width="100" height="16" rx="8"/>
+      <text class="snt" x="96" y="327" text-anchor="middle">2 · 9 · 11 a 13</text>
+    </g>
+
+    <g class="nd" data-steps="14">
+      <rect class="cd blu" x="30" y="450" width="330" height="64" rx="14"/>
+      <rect class="tile blu" x="41" y="465" width="34" height="34" rx="9"/>
+      <use class="ic blu" href="#i-tab" x="48" y="472" width="20" height="20"/>
+      <text class="t1" x="86" y="483">j_1bnfstx</text>
+      <text class="t2" x="86" y="501">espelho de impostos; recebe CBS e IBS</text>
+      <rect class="sn" x="40" y="442" width="30" height="16" rx="8"/>
+      <text class="snt" x="55" y="453" text-anchor="middle">14</text>
+    </g>
+
+    <g class="nd" data-steps="3">
+      <rect class="cd blu" x="36" y="606" width="318" height="72" rx="12"/>
+      <rect class="tile blu" x="46" y="625" width="34" height="34" rx="9"/>
+      <use class="ic blu" href="#i-fn" x="53" y="632" width="20" height="20"/>
+      <text class="t1" x="92" y="633">of_processa_carrega_dados</text>
+      <text class="t2" x="92" y="651">carrega as linhas de imposto do SAP</text>
+      <text class="t4" x="92" y="668">← of_insere_impostos e demais integrações</text>
+      <rect class="sn" x="46" y="598" width="26" height="16" rx="8"/>
+      <text class="snt" x="59" y="609" text-anchor="middle">3</text>
+    </g>
+
+    <g class="nd" data-steps="3">
+      <rect class="cd blu" x="30" y="740" width="330" height="64" rx="14"/>
+      <rect class="tile blu" x="41" y="755" width="34" height="34" rx="9"/>
+      <use class="ic blu" href="#i-tab" x="48" y="762" width="20" height="20"/>
+      <text class="t1" x="86" y="773">interface_sap_item</text>
+      <text class="t2" x="86" y="791">impostos que o SAP enviou</text>
+      <rect class="sn" x="40" y="732" width="26" height="16" rx="8"/>
+      <text class="snt" x="53" y="743" text-anchor="middle">3</text>
+    </g>
+
+    <g class="nd" data-steps="5">
+      <rect class="cd vio" x="490" y="106" width="460" height="72" rx="12"/>
+      <rect class="tile vio" x="500" y="125" width="34" height="34" rx="9"/>
+      <use class="ic vio" href="#i-fn" x="507" y="132" width="20" height="20"/>
+      <text class="t1" x="546" y="133">of_libera_integracao</text>
+      <text class="t2" x="546" y="151">o tipo da nota está em I ou G?</text>
+      <text class="t4" x="546" y="168">← of_insere_impostos</text>
+      <rect class="pill" x="846" y="118" width="92" height="22" rx="11"/>
+      <text class="pilt" x="892" y="132" text-anchor="middle">1× POR NOTA</text>
+      <rect class="sn" x="500" y="98" width="26" height="16" rx="8"/>
+      <text class="snt" x="513" y="109" text-anchor="middle">5</text>
+    </g>
+
+    <g class="nd" data-steps="6">
+      <rect class="cd vio" x="490" y="190" width="460" height="72" rx="12"/>
+      <rect class="tile vio" x="500" y="209" width="34" height="34" rx="9"/>
+      <use class="ic vio" href="#i-fn" x="507" y="216" width="20" height="20"/>
+      <text class="t1" x="546" y="217">of_estado_liberacao</text>
+      <text class="t2" x="546" y="235">devolve N, I ou G lendo o parâmetro do tipo</text>
+      <text class="t4" x="546" y="252">← of_libera_integracao</text>
+      <rect class="sn" x="500" y="182" width="26" height="16" rx="8"/>
+      <text class="snt" x="513" y="193" text-anchor="middle">6</text>
+    </g>
+
+    <g class="nd" data-steps="7">
+      <rect class="cd vio" x="490" y="274" width="460" height="72" rx="12"/>
+      <rect class="tile vio" x="500" y="293" width="34" height="34" rx="9"/>
+      <use class="ic vio" href="#i-fn" x="507" y="300" width="20" height="20"/>
+      <text class="t1" x="546" y="301">of_ambiente_sap</text>
+      <text class="t2" x="546" y="319">hmg ou PRD, com a mesma trava da gf_ambiente_sap</text>
+      <text class="t4" x="546" y="336">← of_estado_liberacao</text>
+      <rect class="sn" x="500" y="266" width="26" height="16" rx="8"/>
+      <text class="snt" x="513" y="277" text-anchor="middle">7</text>
+    </g>
+
+    <g class="nd" data-steps="10">
+      <rect class="cd vio" x="490" y="358" width="460" height="72" rx="12"/>
+      <rect class="tile vio" x="500" y="377" width="34" height="34" rx="9"/>
+      <use class="ic vio" href="#i-fn" x="507" y="384" width="20" height="20"/>
+      <text class="t1" x="546" y="385">of_eh_imposto_reforma</text>
+      <text class="t2" x="546" y="403">CBS1 · CBS3 · IB1S · IB3S</text>
+      <text class="t4" x="546" y="420">← of_insere_impostos</text>
+      <rect class="pill" x="846" y="370" width="92" height="22" rx="11"/>
+      <text class="pilt" x="892" y="384" text-anchor="middle">POR LINHA</text>
+      <rect class="sn" x="500" y="350" width="34" height="16" rx="8"/>
+      <text class="snt" x="517" y="361" text-anchor="middle">10</text>
+    </g>
+
+    <g class="nd" data-steps="8">
+      <rect class="cd blu" x="490" y="556" width="460" height="72" rx="12"/>
+      <rect class="tile blu" x="500" y="575" width="34" height="34" rx="9"/>
+      <use class="ic blu" href="#i-fn" x="507" y="582" width="20" height="20"/>
+      <text class="t1" x="546" y="583">gf_retorna_pametro_sap</text>
+      <text class="t2" x="546" y="601">função global existente; só lê a parametro_sap</text>
+      <text class="t4" x="546" y="618">← of_estado_liberacao</text>
+      <rect class="sn" x="500" y="548" width="26" height="16" rx="8"/>
+      <text class="snt" x="513" y="559" text-anchor="middle">8</text>
+    </g>
+
+    <g class="nd" data-steps="8">
+      <rect class="cd blu" x="490" y="690" width="460" height="64" rx="14"/>
+      <rect class="tile blu" x="501" y="705" width="34" height="34" rx="9"/>
+      <use class="ic blu" href="#i-tab" x="508" y="712" width="20" height="20"/>
+      <text class="t1" x="546" y="723">parametro_sap</text>
+      <text class="t2" x="546" y="741">ID_REFORMA_NF_SAP_&lt;tipo&gt; = N, I ou G (ausente vale N)</text>
+      <rect class="sn" x="500" y="682" width="26" height="16" rx="8"/>
+      <text class="snt" x="513" y="693" text-anchor="middle">8</text>
+    </g>
+
+    <path class="fl" d="M195 120 L195 168" marker-end="url(#ah)"/>
+    <path class="fl" d="M195 308 L195 322" marker-end="url(#ah)"/>
+    <path class="fl" d="M195 396 L195 448" marker-end="url(#ah)"/>
+    <path class="fl" d="M195 740 L195 712" marker-end="url(#ah)"/>
+    <path class="fl" d="M36 360 L10 360 L10 642 L34 642" marker-end="url(#ah)"/>
+    <path class="fl" d="M354 350 C420 350,430 142,488 142" marker-end="url(#ah)"/>
+    <path class="fl" d="M354 372 C420 372,430 394,488 394" marker-end="url(#ah)"/>
+    <path class="fl" d="M720 178 L720 188" marker-end="url(#ah)"/>
+    <path class="fl" d="M720 262 L720 272" marker-end="url(#ah)"/>
+    <path class="fl" d="M720 346 L720 356" marker-end="url(#ah)"/>
+    <path class="fl" d="M720 446 L720 488" marker-end="url(#ah)"/>
+    <path class="fl" d="M720 644 L720 688" marker-end="url(#ah)"/>
+    <text class="t3" x="210" y="140">CHAMA</text>
+    <text class="t3" x="210" y="432">GRAVA</text>
+    <text class="t3" x="210" y="729">LÊ</text>
+    <text class="t3" x="734" y="470">CHAMA</text>
+    <text class="t3" x="734" y="670">LÊ</text>
+  </svg>
+  </div>
+
+  <div class="legend" aria-label="Legenda">
+    <span><svg viewBox="0 0 24 24"><use class="ic blu" href="#i-app" width="24" height="24"/></svg>aplicação ou tela</span>
+    <span><svg viewBox="0 0 24 24"><use class="ic blu" href="#i-obj" width="24" height="24"/></svg>objeto</span>
+    <span><svg viewBox="0 0 24 24"><use class="ic blu" href="#i-fn" width="24" height="24"/></svg>função</span>
+    <span><svg viewBox="0 0 24 24"><use class="ic blu" href="#i-lib" width="24" height="24"/></svg>biblioteca (PBL)</span>
+    <span><svg viewBox="0 0 24 24"><use class="ic blu" href="#i-tab" width="24" height="24"/></svg>tabela</span>
+    <span><i class="sw blu"></i>já existia</span>
+    <span><i class="sw vio"></i>novo</span>
+    <span><i class="sw chg"></i>alterado</span>
+  </div>
+
+  </div>
+  <div class="steps" id="steps">
+    <h2>Passo a passo</h2>
+    <p class="hint">Quem chama quem, na ordem em que acontece. O recuo mostra a profundidade da chamada.</p>
+
+    <div class="step" data-step="1" tabindex="0"><div class="num">1</div><div class="sc"><div class="sf">exportacao.sra  ou  uo_ge492_exportacao_sap</div><div class="sd">chama of_atualiza_nota_fiscal(controle, 73) do objeto uo_ge473_nota_fiscal_sap</div></div><span class="bd ex">existe</span></div>
+
+    <div class="step" data-step="2" tabindex="0" style="margin-left:18px"><div class="num">2</div><div class="sc"><div class="sf">uo_ge473_nota_fiscal_sap.of_insere_impostos()</div><div class="sd">chamada pela of_atualiza_nota_fiscal (linha 499)</div></div><span class="bd alt">alterada</span></div>
+
+    <div class="step" data-step="3" tabindex="0" style="margin-left:36px"><div class="num">3</div><div class="sc"><div class="sf">uo_ge473_comum.of_processa_carrega_dados()</div><div class="sd">carrega as linhas de imposto que o SAP enviou (interface_sap_item)</div></div><span class="bd ex">existe</span></div>
+
+    <div class="step" data-step="4" tabindex="0" style="margin-left:36px"><div class="num">4</div><div class="sc"><div class="sf">Create uo_ge473_reforma_tributaria</div><div class="sd">cria o objeto novo, uma vez por nota</div></div><span class="bd novo">novo</span></div>
+
+    <div class="step" data-step="5" tabindex="0" style="margin-left:36px"><div class="num">5</div><div class="sc"><div class="sf">uo_ge473_reforma_tributaria.of_libera_integracao(is_categoria_nf)</div><div class="sd">pergunta: o tipo desta nota está em I ou G?</div></div><span class="bd novo">novo</span></div>
+
+    <div class="step" data-step="6" tabindex="0" style="margin-left:54px"><div class="num">6</div><div class="sc"><div class="sf">of_estado_liberacao(tipo)</div><div class="sd">monta o nome ID_REFORMA_NF_SAP_&lt;tipo&gt; e busca o valor</div></div><span class="bd novo">novo</span></div>
+
+    <div class="step" data-step="7" tabindex="0" style="margin-left:72px"><div class="num">7</div><div class="sc"><div class="sf">of_ambiente_sap()</div><div class="sd">descobre se é hmg ou PRD, com a trava</div></div><span class="bd novo">novo</span></div>
+
+    <div class="step" data-step="8" tabindex="0" style="margin-left:72px"><div class="num">8</div><div class="sc"><div class="sf">ge040.gf_retorna_pametro_sap(ambiente, parâmetro)</div><div class="sd">lê a tabela parametro_sap; devolve N, I ou G (ausente ou erro = N)</div></div><span class="bd ex">existe</span></div>
+
+    <div class="step" data-step="9" tabindex="0" style="margin-left:36px"><div class="num">9</div><div class="sc"><div class="sf">lb_reforma_liberada = (I ou G)</div><div class="sd">volta ao of_insere_impostos com sim ou não para a nota inteira</div></div><span class="bd novo">novo</span></div>
+
+    <div class="lt">Para cada linha de imposto da nota:</div>
+    <div class="loop" style="margin-left:44px">
+      <div class="step" data-step="10" tabindex="0"><div class="num">10</div><div class="sc"><div class="sf">uo_ge473_reforma_tributaria.of_eh_imposto_reforma(taxtyp)</div><div class="sd">é CBS1, CBS3, IB1S ou IB3S? Resultado em lb_reforma</div></div><span class="bd novo">novo</span></div>
+      <div class="step" data-step="11" tabindex="0"><div class="num">11</div><div class="sc"><div class="sf">descartes de stattx = X</div><div class="sd">se lb_reforma é verdadeiro, a linha passa; senão, descarta como hoje</div></div><span class="bd alt">alterado</span></div>
+      <div class="step" data-step="12" tabindex="0"><div class="num">12</div><div class="sc"><div class="sf">insere a linha no datastore</div><div class="sd">quem passou dos descartes entra</div></div><span class="bd ex">existe</span></div>
+    </div>
+
+    <div class="step" data-step="13" tabindex="0" style="margin-left:36px"><div class="num">13</div><div class="sc"><div class="sf">Destroy do objeto novo</div><div class="sd">no Finally, ao fim do of_insere_impostos</div></div><span class="bd novo">novo</span></div>
+
+    <div class="step" data-step="14" tabindex="0" style="margin-left:18px"><div class="num">14</div><div class="sc"><div class="sf">of_atualiza_nota_fiscal: lds_imposto.update()</div><div class="sd">grava as linhas na tabela j_1bnfstx (linha 522)</div></div><span class="bd ex">existe</span></div>
+  </div>
+  </div>
+
+  <div class="box">
+    <h2>Glossário</h2>
+    <table>
+      <thead><tr><th>Termo ou valor</th><th>Significado</th><th>Onde aparece</th></tr></thead>
+      <tbody>
+        <tr><td>N</td><td>Tipo de NF desligado: a integração se comporta como antes. Vale também quando a linha do parâmetro não existe ou dá erro.</td><td>parametro_sap, passos 6 a 9</td></tr>
+        <tr><td>I</td><td>Só integração: CBS e IBS passam a entrar na j_1bnfstx; a gravação nas tabelas da nota (F3) não acontece.</td><td>parametro_sap, passos 6 a 9</td></tr>
+        <tr><td>G</td><td>Integração e gravação: além de I, a uo_ge537 (F3, ainda não feita) grava os valores na nota.</td><td>parametro_sap, passos 6 a 9</td></tr>
+        <tr><td>stattx = X</td><td>Imposto estatístico: aparece na nota mas não entra no valor dela. Hoje a ge473 descarta todos, exceto IPI2; a exceção nova é só para CBS e IBS.</td><td>passo 11</td></tr>
+        <tr><td>taxtyp</td><td>Código do tipo de imposto na linha. CBS1 e CBS3 são CBS; IB1S e IB3S são IBS estadual. Qual vale quando o SAP manda dois do mesmo imposto está em aberto (P-02).</td><td>passo 10</td></tr>
+        <tr><td>is_categoria_nf</td><td>Tipo da nota no SAP (ex.: A1, YB, ZV), preenchido na of_atualiza_nota_fiscal antes do of_insere_impostos. É a chave da liberação por tipo.</td><td>passos 5 e 6</td></tr>
+        <tr><td>lb_reforma_liberada</td><td>Variável do of_insere_impostos: o tipo desta nota está em I ou G (sim ou não para a nota inteira).</td><td>passo 9</td></tr>
+        <tr><td>lb_reforma</td><td>Variável do of_insere_impostos, por linha: o tipo está liberado e o imposto é da reforma. Se verdadeiro, os descartes de estatístico não valem.</td><td>passos 10 e 11</td></tr>
+        <tr><td>interface 73</td><td>Interface do SAP que entrega a nota fiscal ao Sybase; mensagem /73P no exportacao.sra.</td><td>passo 1</td></tr>
+        <tr><td>PBL</td><td>Biblioteca do PowerBuilder (ex.: ge473.pbl, ge040.pbl).</td><td>contêineres do desenho</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box">
+    <h2>Como ler</h2>
+    <ul>
+      <li>Cada função está dentro do objeto a que pertence; a linha "← ..." diz quem a chama. A <code>gf_retorna_pametro_sap</code> é função global e vive na biblioteca ge040.</li>
+      <li>O fluxo existente não muda. O que muda é o que <code>of_insere_impostos</code> deixa passar no laço.</li>
+      <li>Sem linha em <code>parametro_sap</code>, vale N: o objeto novo nunca libera nada e a nota se comporta como antes.</li>
+      <li>A <code>uo_ge473_comum</code> é compartilhada com outras integrações da ge473; esta entrega não a altera.</li>
+      <li>Fora do desenho: a F3 (<code>uo_ge537</code>) vai ler a <code>j_1bnfstx</code> e reaproveitar <code>of_tipos_imposto</code>, <code>of_componente</code> e <code>of_libera_gravacao</code> deste objeto. Hoje nada chama essas três.</li>
+    </ul>
+  </div>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var groups=Array.prototype.slice.call(document.querySelectorAll('.nd'));
+  var rows=Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var lock=null;
+  function show(s){
+    stage.classList.toggle('has-hl',!!s);
+    groups.forEach(function(g){
+      var on=!!s&&g.getAttribute('data-steps').split(' ').indexOf(String(s))>=0;
+      g.classList.toggle('hl',on);
+    });
+    rows.forEach(function(r){r.classList.toggle('on',!!s&&r.getAttribute('data-step')===String(s));});
+  }
+  rows.forEach(function(r){
+    var s=r.getAttribute('data-step');
+    r.addEventListener('mouseenter',function(){if(!lock)show(s);});
+    r.addEventListener('mouseleave',function(){if(!lock)show(null);});
+    r.addEventListener('focus',function(){if(!lock)show(s);});
+    r.addEventListener('blur',function(){if(!lock)show(null);});
+    function toggle(){lock=(lock===s)?null:s;show(lock);}
+    r.addEventListener('click',toggle);
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+  });
+  groups.forEach(function(g){
+    g.addEventListener('click',function(){
+      var s=g.getAttribute('data-steps').split(' ')[0];
+      lock=(lock===s)?null:s;show(lock);
+    });
+  });
+})();
+</script>
+</body>
+</html>
