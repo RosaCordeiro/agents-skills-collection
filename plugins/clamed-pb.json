@@ -9,7 +9,8 @@
     "pb-mentor": "mentor",
     "pb-criar-objeto": "criar-objeto",
     "pb-padroes-clamed": "padroes-tela",
-    "pb-sybase": "especificacao"
+    "pb-sybase": "especificacao",
+    "pb-system-design-clamed": "system-design-clamed"
   },
   "skills": [
     "pb-sybase",
@@ -18,7 +19,8 @@
     "pb-padroes-clamed",
     "pb-entrega-guiada",
     "mapeador-dados-mestres",
-    "mapeador-dados-mestres-coluna"
+    "mapeador-dados-mestres-coluna",
+    "pb-system-design-clamed"
   ],
   "agents": [
     "pb-mentor",
