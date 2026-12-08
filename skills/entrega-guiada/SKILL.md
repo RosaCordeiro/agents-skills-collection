@@ -133,11 +133,18 @@ que o usuário entenda e inclui os **pontos de investigação técnica** que o
 analista precisa checar no código/banco antes do desenho (§14 do
 `modelo-feat.md`).
 
+**Se a entrega tem tela nova (não-PB):** monte o mock com a skill
+`design-layouts-clamed` (protótipo com o design system do produto, ou o
+workbook do projeto quando existir, e a autorrevisão no fim) e anexe o link à
+especificação. Em PowerBuilder, a tela segue a skill da trilha PB.
+
 AskQuestion: `Especificação ok — seguir para Desenho?`
 
 ### Fase 3 — Desenho
 
 **Gate:** listar `docs/arquitetura/ARCH-*` da entrega. Se **já existe** → orquestrador **emenda** no chat; **não** Task `arquiteto`. Se **não existe** → Task **uma vez**; ADRs.
+
+Se o usuário pedir o **desenho visual da arquitetura** (camadas, fluxo entre componentes), use a skill `system-design-clamed` (PB: `pb-system-design-clamed`). É opcional e não substitui o ARCH.
 
 AskQuestion: `Desenho ok — seguir para Código?`
 

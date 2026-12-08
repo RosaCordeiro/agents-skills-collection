@@ -1,6 +1,6 @@
 ---
 name: system-design-clamed
-description: 'Desenha o system design de um sistema, aplicacao ou caso de uso em tres visoes visuais (arquitetura completa, camadas isometricas clicaveis e fluxo horizontal com objetos 3D), como pagina no padrao CLAMED. Use quando o usuario pedir desenhar a arquitetura, visao em camadas, desenho de escopo, diagrama do sistema, como tudo se relaciona, ou quiser ver o system design antes de desenvolver. Tambem monta a visao tecnica de processo (desenho e passo a passo correlacionados) e o glossario. Nao usar para o documento ARCH com abordagens e ADRs (skill arquitetura).'
+description: 'Desenha o system design de um sistema, aplicacao ou caso de uso em tres visoes visuais (arquitetura completa, camadas isometricas clicaveis e fluxo horizontal com objetos 3D), como pagina na casca de marca CLAMED. System design e arquitetura de software (camadas, componentes, fluxos), nao o visual de uma tela. Use quando o usuario pedir desenhar a arquitetura, visao em camadas, desenho de escopo, diagrama do sistema, como tudo se relaciona, ou quiser ver o system design antes de desenvolver. Tambem monta a visao tecnica de processo (desenho e passo a passo correlacionados) e o glossario. Nao usar para o documento ARCH com abordagens e ADRs (skill arquitetura) nem para prototipar ou revisar o layout de uma tela (skill design-layouts-clamed).'
 ---
 
 # System design em três visões — CLAMED
@@ -188,7 +188,7 @@ groups.forEach(function(g){g.addEventListener('click',function(){
 ### 7.4 Layout
 
 - **Lado a lado a partir de 1280px:** desenho à esquerda (`1.45fr`), passo a passo à direita (`1fr`, mínimo 400px), com o painel da direita **fixo (sticky)** e rolagem própria. **Abaixo de 1280px os quadros empilham.** Glossário e "Como ler" ficam abaixo, na largura toda.
-- Tema claro e escuro com os tokens do padrão CLAMED. SVG com `viewBox`, dentro de contêiner com `overflow-x:auto` e `min-width`, para rolar em tela estreita.
+- Tema claro e escuro com os tokens da casca de marca CLAMED (identidade da página gerada; não é o design system de nenhum produto). SVG com `viewBox`, dentro de contêiner com `overflow-x:auto` e `min-width`, para rolar em tela estreita.
 
 ### 7.5 Regras de conteúdo
 

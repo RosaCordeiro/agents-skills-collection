@@ -1,0 +1,87 @@
+/* Drogaria Catarinense — estilos dos componentes. Cores, espaços e raios vêm de tokens.css. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.ds-root { font-family: var(--font-sans); color: var(--neutra-preto); }
+
+/* Botões: altura 46px, padding 12px, raio 8px, gap 8px */
+.btn { font-family: var(--font-sans); font-weight: 700; font-size: 16px; line-height: 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--espaco-8);
+  padding: var(--espaco-12); min-height: 46px; border-radius: var(--raio-8);
+  border: 1px solid transparent; cursor: pointer; box-sizing: border-box; }
+.btn svg { width: 24px; height: 24px; }
+.btn:focus-visible { outline: 2px solid var(--neutra-preto); outline-offset: 2px; }
+
+.btn-primario { background: var(--azul-300-dc); color: var(--neutra-branco); }
+.btn-primario:hover, .btn-primario.is-hover { background: var(--azul-200); color: var(--azul-300-dc); border-color: var(--azul-300-dc); }
+.btn-primario:active, .btn-primario.is-clique, .btn-primario.is-loading { background: var(--azul-400); color: var(--neutra-branco); border-color: transparent; }
+
+.btn-secundario { background: var(--neutra-branco); color: var(--azul-300-dc); border-color: var(--azul-300-dc); }
+.btn-secundario:hover, .btn-secundario.is-hover { background: var(--azul-200); }
+.btn-secundario:active, .btn-secundario.is-clique, .btn-secundario.is-loading { background: var(--azul-400); color: var(--neutra-100); border-color: transparent; }
+
+.btn-negativo { background: var(--neutra-100); color: var(--alerta-erro-200); border-color: var(--alerta-erro-200); }
+.btn-negativo:hover, .btn-negativo.is-hover { background: var(--alerta-erro-100); }
+.btn-negativo:active, .btn-negativo.is-clique, .btn-negativo.is-loading { background: var(--alerta-erro-200); color: var(--neutra-100); border-color: transparent; }
+
+/* Terciário: só texto, padding 8px */
+.btn-terciario { background: none; color: var(--azul-300-dc); padding: var(--espaco-8); min-height: 28px; }
+.btn-terciario:active, .btn-terciario.is-clique { color: var(--azul-400); }
+
+.btn:disabled, .btn.is-bloqueado { background: var(--neutra-200); color: var(--neutra-400); border-color: var(--neutra-400); cursor: not-allowed; }
+.btn-terciario:disabled, .btn-terciario.is-bloqueado { background: none; border-color: transparent; }
+
+.btn-spinner { width: 24px; height: 24px; animation: ds-spin 1s linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
+/* Link */
+.link { font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--azul-link);
+  background: none; border: 0; padding: var(--espaco-8); border-radius: var(--raio-8); cursor: pointer; }
+.link:active, .link.is-clique { color: var(--azul-link-clique); }
+.link:disabled, .link.is-bloqueado { color: var(--neutra-400); cursor: not-allowed; }
+
+/* Checkbox: caixa 16px, borda 1px, raio 4px (múltiplo) ou círculo (único) */
+.check { display: inline-flex; align-items: center; gap: var(--espaco-4); font-family: var(--font-sans); font-size: 16px; color: var(--neutra-preto); }
+.check-box { width: 16px; height: 16px; box-sizing: border-box; border: 1px solid var(--neutra-preto); border-radius: var(--raio-4);
+  display: inline-flex; align-items: center; justify-content: center; background: var(--neutra-branco); }
+.check-unico .check-box { border-radius: 50%; }
+.check.is-hover .check-box { background: var(--neutra-200); }
+.check.is-marcado .check-box { background: var(--neutra-preto); }
+/* Marcado (múltiplo): ícone de check branco, 12px, traço Tabler */
+.check-multiplo.is-marcado .check-box { background: var(--neutra-preto) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.check-unico.is-marcado .check-box { background: var(--neutra-branco); }
+.check-unico.is-marcado .check-box::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--neutra-preto); }
+.check.is-bloqueado { color: var(--neutra-400); }
+.check.is-bloqueado .check-box { border-color: var(--neutra-400); }
+
+/* Breadcrumb */
+.breadcrumb { display: flex; align-items: center; gap: var(--espaco-4); font-family: var(--font-sans); font-size: 12px; color: var(--neutra-preto); }
+.breadcrumb a { color: inherit; text-decoration: none; padding: var(--espaco-4); border-radius: var(--raio-4); }
+.breadcrumb a:hover, .breadcrumb a.is-hover { background: var(--azul-100); }
+.breadcrumb .sep { color: var(--neutra-500); }
+
+/* Indicador do carrossel (Slider) */
+.slider { display: flex; gap: var(--espaco-8); }
+.slider span { width: 8px; height: 8px; border-radius: var(--raio-pill); border: 1px solid var(--laranja-400); box-sizing: border-box; }
+.slider span.is-ativo { width: 16px; background: var(--laranja-400); }
+
+/* Botões de programa: PBM e Dermaclub (44x44, raio 8, padding 10) */
+.btn-programa { width: 44px; height: 44px; border-radius: var(--raio-8); border: 1px solid; display: inline-flex;
+  align-items: center; justify-content: center; color: var(--neutra-branco); font: 800 11px/1 var(--font-sans); cursor: pointer; }
+.btn-pbm { background: var(--roxo-pbm); border-color: var(--roxo-pbm); }
+.btn-pbm.is-hover { background: var(--roxo-pbm-300); color: var(--roxo-pbm-950); }
+.btn-pbm.is-clique { background: var(--roxo-pbm-950); border-color: var(--roxo-pbm-950); }
+.btn-dermaclub { background: var(--rosa-dermaclub); border-color: var(--rosa-dermaclub); color: var(--neutra-preto); }
+.btn-dermaclub.is-hover { background: var(--rosa-dermaclub-hover); }
+.btn-dermaclub.is-clique { background: var(--rosa-dermaclub-900); border-color: var(--rosa-dermaclub-900); color: var(--neutra-branco); }
+.btn-programa.is-bloqueado { background: var(--neutra-200); border-color: var(--neutra-400); color: var(--neutra-400); }
+
+/* Navbar inferior do app: 80px, branco 75% + blur 12px */
+.navbar { position: relative; height: 80px; background: var(--navbar-fundo); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--neutra-300); display: flex; justify-content: space-around; align-items: flex-start;
+  padding-top: 10px; box-sizing: border-box; box-shadow: 0 -4px 24px rgba(0,0,0,.08); font-family: var(--font-sans); }
+.navbar-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 500;
+  color: var(--neutra-500); width: 60px; }
+.navbar-item svg { width: 28px; height: 28px; }
+.navbar-item.is-ativo { color: var(--azul-300-dc); }
+.navbar-home { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 135px; height: 5px;
+  border-radius: var(--raio-pill); background: var(--neutra-300); }

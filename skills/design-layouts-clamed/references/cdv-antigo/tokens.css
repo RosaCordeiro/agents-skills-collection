@@ -1,0 +1,37 @@
+/* CDV antigo (em produção) — gerado a partir de tokens.json */
+:root {
+  --verde-400: #073722;
+  --verde-300: #154C33;
+  --verde-200: #198252;
+  --verde-100: #2C9962;
+  --verde-claro-400: #3E782B;
+  --verde-claro-200: #569834;
+  --verde-claro-100: #71BE45;
+  --vermelho-300: #8F0407;
+  --vermelho-200: #B81117;
+  --vermelho-100: #EE1C25;
+  --cinza-500: #121212;
+  --cinza-400: #4B4B4B;
+  --cinza-300: #B6B6B6;
+  --cinza-200: #E3E3E3;
+  --cinza-100: #F7F7F7;
+  --branco: #FFFFFF;
+  --grafite: #262626;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-16: 16px;
+  --space-40: 40px;
+  --radius-0: 0px;
+  --radius-8: 8px;
+  --sombra-card: 0px 4px 2px rgba(0, 0, 0, 0.25);
+  --font-sans: Manrope, system-ui, sans-serif;
+}
+.t-titulo-30 { font-family: var(--font-sans); font-size: 30px; line-height: 33px; font-weight: 700; }
+.t-titulo-24 { font-family: var(--font-sans); font-size: 24px; line-height: 26px; font-weight: 700; }
+.t-titulo-20 { font-family: var(--font-sans); font-size: 20px; line-height: 22px; font-weight: 600; }
+.t-subtitulo-16 { font-family: var(--font-sans); font-size: 16px; line-height: 19px; font-weight: 500; }
+.t-texto-14 { font-family: var(--font-sans); font-size: 14px; line-height: 17px; font-weight: 400; }
+.t-texto-12 { font-family: var(--font-sans); font-size: 12px; line-height: 14px; font-weight: 400; }
+.t-texto-10 { font-family: var(--font-sans); font-size: 10px; line-height: 15px; font-weight: 400; }
+.t-legenda-7-5 { font-family: var(--font-sans); font-size: 7.5px; line-height: 11px; font-weight: 400; }

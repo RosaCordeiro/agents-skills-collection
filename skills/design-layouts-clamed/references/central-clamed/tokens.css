@@ -1,0 +1,62 @@
+/* Central CLAMED — gerado a partir de tokens.json */
+:root {
+  --primary: #21553b;
+  --action: #5e9261;
+  --action-strong: #40734a;
+  --secondary: #5d9260;
+  --accent-lime: #a1c417;
+  --sidebar: #133022;
+  --sidebar-active: #2e7d52;
+  --canvas: #f6fbf9;
+  --card: #ffffff;
+  --muted: #eaf2ef;
+  --menu-active: #d0ded1;
+  --field: #e8e8e8;
+  --hairline: #d6e1dc;
+  --ink: #121e18;
+  --ink-sidebar: #25382e;
+  --ink-login: #333333;
+  --muted-foreground: #5f786c;
+  --text-body-alt: #6a7a68;
+  --on-action: #ffffff;
+  --danger: #ef4443;
+  --feedback-danger: #e03131;
+  --success-bg: #eaf6ea;
+  --success-border: #4a9240;
+  --success-icon: #2d6a27;
+  --info-bg: #edf1fc;
+  --info-border: #3b62d6;
+  --warning-bg: #fdf5e7;
+  --warning-border: #e3971c;
+  --warning-icon: #b8710a;
+  --danger-bg: #ffebe9;
+  --danger-bar: #c0392b;
+  --neutral-border: #e4e9e2;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --radius-sm: 5px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 11px;
+  --radius-2xl: 14px;
+  --radius-3xl: 16px;
+  --radius-pill: 9999px;
+  --shadow-tech: 0 1px 2px rgba(0,0,0,0.12), 0 6px 20px rgba(0,0,0,0.22);
+  --control-height: 36px;
+  --input-height: 44px;
+  --font-display: Poppins, system-ui, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+.t-h1 { font-family: var(--font-display); font-size: 30px; line-height: 115%; font-weight: 700; }
+.t-title { font-family: var(--font-display); font-size: 24px; line-height: 120%; font-weight: 700; }
+.t-h2 { font-family: var(--font-display); font-size: 18px; line-height: 130%; font-weight: 700; }
+.t-card-title { font-family: var(--font-display); font-size: 16px; line-height: 130%; font-weight: 600; }
+.t-lead { font-family: var(--font-sans); font-size: 18px; line-height: 150%; font-weight: 400; }
+.t-body { font-family: var(--font-sans); font-size: 14px; line-height: 150%; font-weight: 400; }
+.t-body-strong { font-family: var(--font-sans); font-size: 14px; line-height: 140%; font-weight: 600; }
+.t-label { font-family: var(--font-sans); font-size: 12px; line-height: 100%; font-weight: 600; }
+.t-caption { font-family: var(--font-sans); font-size: 12px; line-height: 140%; font-weight: 400; }
+.t-overline { font-family: var(--font-sans); font-size: 10px; line-height: 120%; font-weight: 700; text-transform: uppercase; }
