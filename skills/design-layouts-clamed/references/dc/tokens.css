@@ -1,0 +1,63 @@
+/* Drogaria Catarinense — gerado a partir de tokens.json */
+:root {
+  --azul-100: #eff9ff;
+  --azul-200: #d7f0ff;
+  --azul-300-dc: #3750f0;
+  --azul-400: #283caa;
+  --azul-500: #191e50;
+  --laranja-100: #fff5f0;
+  --laranja-200: #ffcdaa;
+  --laranja-300-dc: #fa874b;
+  --laranja-400: #e6410f;
+  --laranja-500: #9b2814;
+  --neutra-branco: #ffffff;
+  --neutra-100: #fafafa;
+  --neutra-200: #f0f0f0;
+  --neutra-300: #dcdcdc;
+  --neutra-400: #b4b4b4;
+  --neutra-500: #5f5f5f;
+  --neutra-preto: #282828;
+  --navbar-fundo: #ffffffbf;
+  --voltar-dc: #5a8cf0;
+  --azul-link: #19a5d2;
+  --azul-link-clique: #0b92bd;
+  --amarelo-avaliacao: #fab91e;
+  --alerta-sucesso-100: #b9ffb4;
+  --alerta-sucesso-200: #0fbe00;
+  --alerta-atencao-100: #f0ff87;
+  --alerta-atencao-200: #ffff00;
+  --alerta-erro-100: #ffdcdc;
+  --alerta-erro-200: #e10000;
+  --rosa-dermaclub-300: #ffa1c9;
+  --rosa-dermaclub: #fa508c;
+  --rosa-dermaclub-hover: #fe84af;
+  --rosa-dermaclub-900: #8c0f31;
+  --roxo-pbm-300: #dba5ff;
+  --roxo-pbm: #8200e6;
+  --roxo-pbm-950: #410076;
+  --espaco-2: 2px;
+  --espaco-4: 4px;
+  --espaco-8: 8px;
+  --espaco-12: 12px;
+  --espaco-16: 16px;
+  --espaco-20: 20px;
+  --espaco-24: 24px;
+  --raio-4: 4px;
+  --raio-8: 8px;
+  --raio-12: 12px;
+  --raio-16: 16px;
+  --raio-pill: 999px;
+  --font-sans: Manrope, "Segoe UI", system-ui, sans-serif;
+}
+.t-preco-desktop { font-family: var(--font-sans); font-size: 28px; line-height: 32px; font-weight: 800; }
+.t-preco-mobile { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 800; }
+.t-titulo-desktop { font-family: var(--font-sans); font-size: 24px; line-height: 24px; font-weight: 800; }
+.t-titulo-mobile { font-family: var(--font-sans); font-size: 20px; line-height: 24px; font-weight: 800; }
+.t-subtitulo { font-family: var(--font-sans); font-size: 18px; line-height: 20px; font-weight: 800; }
+.t-texto-regular { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.t-botao { font-family: var(--font-sans); font-size: 14px; line-height: 18px; font-weight: 700; }
+.t-mensagens { font-family: var(--font-sans); font-size: 14px; line-height: 18px; font-weight: 400; }
+.t-links { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.t-texto-apoio { font-family: var(--font-sans); font-size: 14px; line-height: 18px; font-weight: 400; }
+.t-navbar { font-family: var(--font-sans); font-size: 10px; line-height: 14px; font-weight: 400; }
+.t-texto-overlay { font-family: var(--font-sans); font-size: 10px; line-height: 18px; font-weight: 400; }

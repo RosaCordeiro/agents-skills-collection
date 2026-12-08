@@ -136,7 +136,7 @@ No tipo **Novo**, as secoes 3 a 5 viram: atores e dores, o que ja existe
 (sistemas e dados), escopo dentro e fora, fluxos principais, dados, riscos,
 fatias de entrega e perguntas abertas. Dores e processo vem do usuario —
 perguntar, nao supor. Se envolver tela, propor prototipo navegavel antes de
-especificar.
+especificar (skill `design-layouts-clamed`).
 
 Com a lista aprovada, lancar a atividade "analise concluida" no chamado
 (resumo, caminho do `ANALISE-*.md`, proximo passo), sem status nem horas.

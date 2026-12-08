@@ -152,8 +152,8 @@ perguntar, nao supor.
 | Etapa | Como | Saida |
 |-------|------|-------|
 | Descoberta | skill `descoberta` sobre o plano aprovado, com subagents de leitura (`Explore`, `pb-mentor`, `pb-sybase`, `mapeador-dados-mestres`, `general-purpose`) | Resumo da Descoberta |
-| Especificacao | skill `especificacao` (nao-PB) ou `pb-sybase` (PB); mock HTML se houver tela | SPEC + mocks |
-| Desenho | Task `arquiteto` (uma vez; se ARCH ja existe, emendar neste chat). PB: fragmentos Cadastro, Consulta, Funcionamento, Integracao | ARCH + ADR |
+| Especificacao | skill `especificacao` (nao-PB) ou `pb-sybase` (PB); mock HTML se houver tela: nao-PB, pela skill `design-layouts-clamed` (protótipo com o design system do produto ou o workbook do projeto, mais autorrevisão) | SPEC + mocks |
+| Desenho | Task `arquiteto` (uma vez; se ARCH ja existe, emendar neste chat). PB: fragmentos Cadastro, Consulta, Funcionamento, Integracao. Desenho visual da arquitetura, so se o plano pedir: `system-design-clamed` (PB: `pb-system-design-clamed`) | ARCH + ADR |
 
 Cada subagent recebe brief com: pergunta unica, o que ja se sabe e o que foi
 descartado, onde olhar, fora de escopo, retorno de ate 30 linhas (resposta,

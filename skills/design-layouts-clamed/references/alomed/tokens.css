@@ -1,0 +1,71 @@
+/* ALOMED — gerado a partir de tokens.json */
+:root {
+  --azul-escuro-1: #334155;
+  --verde-100-1: #134c32;
+  --verde-200-1: #10b981;
+  --roxo-2: #6366f1;
+  --azul-claro-2: #0ea5e9;
+  --roxo-claro-2: #a855f7;
+  --vermelho-2: #ef4444;
+  --laranja-2: #f97316;
+  --verde-borda: #b3f3dd;
+  --amarelo-queimado: #f28202;
+  --amarelo-fundo: #f9e0ab;
+  --roxo-botao-clique: #3437c5;
+  --roxo-botao-default: var(--roxo-2);
+  --roxo-botao-borda: #c0c1f5;
+  --roxo-botao-timer: #7e2bcd33;
+  --azul-botao-clique: #1f2835;
+  --azul-botao-default: var(--azul-escuro-1);
+  --azul-botao-borda: #e2e8f0;
+  --verm-botao-clique: #d31212;
+  --verm-botao-default: var(--vermelho-2);
+  --verm-botao-borda: #f67b7b;
+  --verm-botao-timer: #ef444433;
+  --laranja-botao-clique: #e45d00;
+  --laranja-botao-default: var(--laranja-2);
+  --laranja-botao-borda: #faeac4;
+  --verde-botao-timer: #10b98133;
+  --branco: #ffffff;
+  --cinza-100: #f4f4f4;
+  --cinza-200: #9a9fa6;
+  --cinza-300: #545454;
+  --cinza-400: #262626;
+  --texto-tabela: #64748b;
+  --fundo-cabecalho-tabela: #f8fafc;
+  --input-borda: #bfbfbf;
+  --input-texto: #475569;
+  --chip-ativo: #a7f3d0;
+  --chip-texto: #373737;
+  --ocorrencia-fundo: #ffc9c980;
+  --atraso-hover-borda: #ff680080;
+  --degrade-1: #27ac5d;
+  --degrade-2: #149d5c;
+  --degrade-3: #018e5b;
+  --degrade-4: #008253;
+  --espaco-2: 2px;
+  --espaco-4: 4px;
+  --espaco-8: 8px;
+  --espaco-16: 16px;
+  --espaco-20: 20px;
+  --espaco-42: 42px;
+  --raio-4: 4px;
+  --raio-8: 8px;
+  --raio-chip: 9.5px;
+  --raio-16: 16px;
+  --raio-pill: 49px;
+  --sombra-botao: 0px 4px 2px rgba(0,0,0,0.25);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-legado: "Segoe UI", system-ui, sans-serif;
+}
+.t-titulo-alerta { font-family: var(--font-sans); font-size: 32px; line-height: 36px; font-weight: 700; }
+.t-titulo-pagina { font-family: var(--font-sans); font-size: 16px; line-height: 20px; font-weight: 600; }
+.t-texto-regular { font-family: var(--font-sans); font-size: 16px; line-height: 20px; font-weight: 400; }
+.t-botao-modal { font-family: var(--font-sans); font-size: 16px; line-height: 20px; font-weight: 700; }
+.t-botao-pagina { font-family: var(--font-sans); font-size: 14px; line-height: 18px; font-weight: 700; }
+.t-header-nome { font-family: var(--font-sans); font-size: 13px; line-height: 17px; font-weight: 700; }
+.t-subtitulo { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; }
+.t-texto-tabela { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.t-input { font-family: var(--font-sans); font-size: 10px; line-height: 14px; font-weight: 400; }
+.t-chip { font-family: var(--font-sans); font-size: 8px; line-height: 12px; font-weight: 600; }
+.t-menu-legado { font-family: var(--font-legado); font-size: 12px; line-height: 16px; font-weight: 700; }

@@ -1,0 +1,88 @@
+/* CDV (relayout) — gerado a partir de tokens.json */
+:root {
+  --primary: #115236;
+  --primary-hover: #0C3F29;
+  --primary-active: #082E1E;
+  --title: #205137;
+  --green-mid: #5E9261;
+  --lime: #A0C518;
+  --lime-hover: #89AE00;
+  --ink: #1C2B22;
+  --ink-muted: #56655B;
+  --ink-subtle: #5B6B60;
+  --ink-label: #3D4C42;
+  --page: #F1F1F1;
+  --card: #FFFFFF;
+  --surface-soft: #F6F8F4;
+  --surface-close: #F5F7F4;
+  --close-hover: #E9EEE6;
+  --icon-hover: #E4EFCF;
+  --secondary-active: #EEF4E6;
+  --secondary-hover-border: #B9C6B5;
+  --border-card: #E1E7DF;
+  --border-field: #C9D8C4;
+  --border-chip: #D6DFD3;
+  --divider: #E3E9E4;
+  --chat-bg: #EFEAE2;
+  --chat-operator: #D9FDD3;
+  --pp-bg: #C0DD97;
+  --pp-ink: #1B5E20;
+  --dc-bg: #BBDEFB;
+  --dc-ink: #1565C0;
+  --dc-hover: #E3F0FC;
+  --success: #0FBE00;
+  --success-ink: #0A7A00;
+  --success-bg: rgba(15, 190, 0, 0.1);
+  --note: #5384A0;
+  --alert: #EF8426;
+  --alert-bg: #FFF4E5;
+  --alert-ink: #7A4100;
+  --error: #E60028;
+  --error-bg: #FDE2E1;
+  --error-ink: #A01F1A;
+  --error-text: #B42318;
+  --danger-hover: #FDECEA;
+  --low-stock-bg: #FFF4CC;
+  --low-stock-ink: #6B4E00;
+  --seal-fridge-bg: #DCEEFF;
+  --seal-fridge-ink: #0B4F8A;
+  --seal-ordinance-bg: #EDE7F6;
+  --seal-ordinance-ink: #4A2E83;
+  --insight-bg: #EEF5EE;
+  --insight-border: #CFE3D8;
+  --toast-ink: #282828;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-chip: 18px;
+  --radius-pill: 20px;
+  --shadow-card: 0 1px 2px rgba(32, 81, 55, 0.05);
+  --shadow-dropdown: 0 8px 24px rgba(32, 81, 55, 0.12);
+  --shadow-toast: 0 4px 4px rgba(0, 0, 0, 0.1);
+  --control-height: 44px;
+  --control-height-sm: 36px;
+  --icon-button: 32px;
+  --nav-item: 42px;
+  --nav-width: 72px;
+  --side-column: 340px;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+.t-page-title { font-family: var(--font-sans); font-size: 32px; line-height: 1.35; font-weight: 800; }
+.t-kpi { font-family: var(--font-sans); font-size: 32px; line-height: 1.2; font-weight: 800; }
+.t-total { font-family: var(--font-sans); font-size: 24px; line-height: 1.2; font-weight: 800; }
+.t-card-title { font-family: var(--font-sans); font-size: 18px; line-height: 1.3; font-weight: 700; }
+.t-section-title { font-family: var(--font-sans); font-size: 16px; line-height: 1.4; font-weight: 700; }
+.t-subtitle { font-family: var(--font-sans); font-size: 16px; line-height: 1.4; font-weight: 400; }
+.t-body { font-family: var(--font-sans); font-size: 14px; line-height: 1.4; font-weight: 400; }
+.t-body-strong { font-family: var(--font-sans); font-size: 14px; line-height: 1.4; font-weight: 700; }
+.t-label { font-family: var(--font-sans); font-size: 14px; line-height: 1.4; font-weight: 600; }
+.t-chip { font-family: var(--font-sans); font-size: 14px; line-height: 1.2; font-weight: 700; }
+.t-caption { font-family: var(--font-sans); font-size: 12px; line-height: 1.4; font-weight: 400; }
+.t-tag { font-family: var(--font-sans); font-size: 12px; line-height: 1.2; font-weight: 800; }
+.t-time { font-family: var(--font-sans); font-size: 11px; line-height: 1.2; font-weight: 400; }
